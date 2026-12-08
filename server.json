@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.prsky99/rag-city-korean-law",
+  "title": "RAG City Korean Law",
+  "description": "Read-only Korean statute lookup: search laws, exact article text, delegation links, definitions.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/prsky99/rag-city-korean-law",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/prsky99/rag-city-korean-law",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://document-garden-heath-month.trycloudflare.com/mcp"
+    }
+  ]
+}
