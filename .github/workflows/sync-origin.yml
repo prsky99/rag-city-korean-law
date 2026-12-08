@@ -1,0 +1,36 @@
+name: Sync origin proof
+# 공개 서버(server.json의 remotes 주소)가 내주는 /.well-known/agentvalcon-origin.json을
+# 저장소의 같은 경로로 그대로 옮김. 서버에 GitHub 인증 정보를 두지 않기 위한 방식.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+permissions:
+  contents: write
+concurrency: sync-origin
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch proof from the live server
+        id: fetch
+        run: |
+          base=$(jq -r '.remotes[0].url' server.json | sed 's#/mcp$##')
+          case "$base" in https://*) ;; *) echo "remote url is not https"; exit 1;; esac
+          code=$(curl -sS -o /tmp/proof.json -w '%{http_code}' --max-time 30 "$base/.well-known/agentvalcon-origin.json" || echo 000)
+          echo "http $code"
+          if [ "$code" = 200 ] && jq -e 'type == "object" and length > 0 and (has("error") | not)' /tmp/proof.json >/dev/null; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit if changed
+        if: steps.fetch.outputs.ok == '1'
+        run: |
+          mkdir -p .well-known
+          if cmp -s /tmp/proof.json .well-known/agentvalcon-origin.json; then echo "unchanged"; exit 0; fi
+          cp /tmp/proof.json .well-known/agentvalcon-origin.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add .well-known/agentvalcon-origin.json
+          git commit -m "Update AgentValCon origin proof"
+          git push
