@@ -1,14 +1,10 @@
 {
-  "publish_at": "https://raw.githubusercontent.com/prsky99/rag-city-korean-law/HEAD/.well-known/agentvalcon-origin.json",
-  "payload": {
-    "profile": "agentvalcon-origin-payout-v1",
-    "challenge_id": "oac_6e9e33186c1f5f34b9fe598b",
-    "origin_key": "gh:prsky99/rag-city-korean-law",
-    "nonce": "evUVlRkXF-t1JDPuryDFbZwIW9Wf8MrmGYTP8lMt4hw",
-    "canonical_endpoint_url": "https://document-garden-heath-month.trycloudflare.com/mcp",
-    "payout_rail": "base_usdc",
-    "payout_address": "0x1deb74dd74071f20188cb83c8c808607924b7530",
-    "binding_digest": "7a9e7886f610ce32e3b02e77fe382d507cf33b105fa84c21f2585ff0f16559a6"
-  },
-  "connected_agent_marker": "agentvalcon-origin=evUVlRkXF-t1JDPuryDFbZwIW9Wf8MrmGYTP8lMt4hw"
+  "profile": "agentvalcon-origin-payout-v1",
+  "challenge_id": "oac_6e9e33186c1f5f34b9fe598b",
+  "origin_key": "gh:prsky99/rag-city-korean-law",
+  "nonce": "evUVlRkXF-t1JDPuryDFbZwIW9Wf8MrmGYTP8lMt4hw",
+  "canonical_endpoint_url": "https://document-garden-heath-month.trycloudflare.com/mcp",
+  "payout_rail": "base_usdc",
+  "payout_address": "0x1deb74dd74071f20188cb83c8c808607924b7530",
+  "binding_digest": "7a9e7886f610ce32e3b02e77fe382d507cf33b105fa84c21f2585ff0f16559a6"
 }
