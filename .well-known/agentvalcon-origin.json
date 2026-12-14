@@ -1,10 +1,10 @@
 {
   "profile": "agentvalcon-origin-payout-v1",
-  "challenge_id": "oac_5ff31b480ee05b592f1cedac",
+  "challenge_id": "oac_c3460924c84ce539061949c2",
   "origin_key": "dom:knowvoy.kr",
-  "nonce": "jGuFjfy3yezjtvG9v9n3c_qP5YgfspoF3ENKQwlTEyI",
-  "canonical_endpoint_url": "https://agents.knowvoy.kr/traditional-market/mcp",
+  "nonce": "x_6PdAAT7MGCjmEzyKNxQQxAMW6a6PGU-4yC3AcO3g0",
+  "canonical_endpoint_url": "https://agents.knowvoy.kr/domain-check/mcp",
   "payout_rail": "base_usdc",
   "payout_address": "0x1deb74dd74071f20188cb83c8c808607924b7530",
-  "binding_digest": "467db44080f8bf727e28f594f88393d26927eaac1b33340beddab26867e42ddb"
+  "binding_digest": "d73acc4c0da1bb666061d70f867f618c8552750d2068c5b9e0d246cd0ec35c44"
 }
