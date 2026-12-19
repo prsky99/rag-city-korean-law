@@ -1,0 +1,65 @@
+# Outside heartbeat for the public RAG City MCP servers.
+# Runs on GitHub's machines, so it still reports when the whole home server is down
+# (an inside monitor cannot). A failed run makes GitHub email the repository owner.
+name: uptime
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe MCP endpoints and marketplace view
+        shell: python
+        run: |
+          import json, sys, time, urllib.request, urllib.error
+
+          HDR = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+                 "User-Agent": "rag-city-uptime/1.0"}
+          ENDPOINTS = ["https://law.knowvoy.kr/mcp", "https://agents.knowvoy.kr/weather/mcp"]
+          LISTINGS = [601350]
+          bad = []
+
+          def call(url, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(url, data=data, headers=HDR if body is not None else {"User-Agent": HDR["User-Agent"]})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=25) as r:
+                          return r.status, r.read(200000).decode("utf-8", "replace")
+                  except urllib.error.HTTPError as e:
+                      status, text = e.code, e.read(500).decode("utf-8", "replace")
+                  except OSError as e:
+                      status, text = 0, str(e)
+                  time.sleep(10)
+              return status, text
+
+          for url in ENDPOINTS:
+              s, b = call(url, {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+              n = b.count('"name"') if s == 200 and '"tools"' in b else 0
+              print(f"{url}: HTTP {s}, tools {n}")
+              if n == 0:
+                  bad.append(f"{url} HTTP {s}: {b[:160]}")
+
+          for rid in LISTINGS:
+              s, b = call(f"https://agentconcierge.biz/api/agents/{rid}")
+              try:
+                  a = json.loads(b)
+                  a = a.get("agent", a)
+                  health = a.get("health_status")
+              except ValueError:
+                  health = None
+              print(f"marketplace {rid}: HTTP {s}, health {health}")
+              if s == 200 and health not in ("healthy", "reachable"):
+                  bad.append(f"marketplace listing {rid} health {health}")
+
+          if bad:
+              print("::error::" + " | ".join(bad))
+              sys.exit(1)
+          print("all fine")
